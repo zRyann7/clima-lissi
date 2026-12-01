@@ -1,122 +1,131 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from 'react';
+import { buscarClimaCompleto } from './services/weatherService';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [cidadeInput, setCidadeInput] = useState('Fortaleza');
+  const [dados, setDados] = useState(null);
+  const [carregando, setCarregando] = useState(false);
+  const [erro, setErro] = useState('');
+
+  async function carregarClima(cidade) {
+    if (!cidade.trim()) return;
+    setCarregando(true);
+    setErro('');
+
+    try {
+      const resultado = await buscarClimaCompleto(cidade.trim());
+      setDados(resultado);
+    } catch (err) {
+      setErro(err.message);
+    } finally {
+      setCarregando(false);
+    }
+  }
+
+  useEffect(() => {
+    carregarClima('Fortaleza');
+  }, []);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    carregarClima(cidadeInput);
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+    <main className="container">
+      <form className="busca-form" onSubmit={handleSubmit}>
+        <input
+          type="text"
+          value={cidadeInput}
+          onChange={(e) => setCidadeInput(e.target.value)}
+          placeholder="Digite o nome da cidade..."
+          aria-label="Cidade"
+        />
+        <button type="submit" disabled={carregando}>
+          {carregando ? 'Buscando...' : 'Buscar'}
         </button>
-      </section>
+      </form>
 
-      <div className="ticks"></div>
+      {erro && <p className="alerta-erro">{erro}</p>}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      {dados && (
+        <>
+          <section className="card-principal">
+            <div>
+              <h1>
+                {dados.atual.name}, {dados.atual.sys.country}
+              </h1>
+              <p className="descricao">{dados.atual.weather[0].description}</p>
+              <div className="temp-atual">{Math.round(dados.atual.main.temp)}°C</div>
+              <p className="min-max">
+                Mín: {Math.round(dados.atual.main.temp_min)}° • Máx:{' '}
+                {Math.round(dados.atual.main.temp_max)}°
+              </p>
+            </div>
+            <img
+              src={`https://openweathermap.org/img/wn/${dados.atual.weather[0].icon}@4x.png`}
+              alt={dados.atual.weather[0].description}
+            />
+          </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+          <section className="grid-metricas">
+            <div className="metrica">
+              <span>Sensação</span>
+              <strong>{Math.round(dados.atual.main.feels_like)}°C</strong>
+            </div>
+            <div className="metrica">
+              <span>Umidade</span>
+              <strong>{dados.atual.main.humidity}%</strong>
+            </div>
+            <div className="metrica">
+              <span>Vento</span>
+              <strong>{Math.round(dados.atual.wind.speed * 3.6)} km/h</strong>
+            </div>
+            <div className="metrica">
+              <span>Pressão</span>
+              <strong>{dados.atual.main.pressure} hPa</strong>
+            </div>
+          </section>
+
+          <section className="bloco">
+            <h2>Próximas horas</h2>
+            <div className="lista-horas">
+              {dados.porHora.map((item, index) => (
+                <div className="card-hora" key={index}>
+                  <span>{item.hora}</span>
+                  <img
+                    src={`https://openweathermap.org/img/wn/${item.icone}@2x.png`}
+                    alt={item.descricao}
+                  />
+                  <strong>{item.temp}°</strong>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bloco">
+            <h2>Próximos dias</h2>
+            <div className="lista-dias">
+              {dados.proximosDias.map((dia) => (
+                <div className="linha-dia" key={dia.data}>
+                  <span className="dia-nome">{dia.diaSemana}</span>
+                  <div className="dia-icone">
+                    <img
+                      src={`https://openweathermap.org/img/wn/${dia.icone}.png`}
+                      alt={dia.descricao}
+                    />
+                    <span>{dia.descricao}</span>
+                  </div>
+                  <strong>
+                    {dia.min}° / {dia.max}°
+                  </strong>
+                </div>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
+    </main>
+  );
 }
-
-export default App
