@@ -356,8 +356,9 @@ body {
 }
 
 .temp-atual {
-  font-size: 3.4rem;
+  font-size: 2.4rem;
   font-weight: 800;
+  line-height: 1.15;
   letter-spacing: -0.03em;
   margin: 8px 0;
 }
@@ -515,7 +516,7 @@ body {
   }
 
   .temp-atual {
-    font-size: 4rem;
+    font-size: 2.8rem;
   }
 
   .grid-metricas {

@@ -13,7 +13,6 @@ export default function Header({ unidade, onAlternarUnidade, onVoltarInicio }) {
           ⛅
         </div>
         <div>
-          <h1 className="app-titulo">Clima Lissi</h1>
           <p className="app-subtitulo">Previsão do tempo em tempo real</p>
         </div>
       </div>

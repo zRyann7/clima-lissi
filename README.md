@@ -1,16 +1,46 @@
-# React + Vite
+# Clima Lissi — Painel Interativo de Previsão do Tempo
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicação web responsiva desenvolvida em React + Vite que consome dados meteorológicos em tempo real e previsões estendidas a partir de uma API pública.
 
-Currently, two official plugins are available:
+## 🌐 Aplicação Publicada
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Acesse online:** [clima-lissi.vercel.app](https://clima-lissi.vercel.app)
 
-## React Compiler
+## 💡 Problemática
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Dados meteorológicos brutos retornados por APIs públicas vêm estruturados em objetos JSON extensos, com temperaturas em Kelvin, timestamps em UTC, velocidades em metros por segundo e previsões fragmentadas em blocos de 3 em 3 horas. Para o usuário comum, interpretar esses dados diretamente é inviável. O desafio foi transformar essas respostas técnicas em uma interface visual limpa, responsiva e intuitiva.
 
-## Expanding the Oxlint configuration
+## 🎯 Objetivo da Aplicação
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Desenvolver um painel interativo capaz de consultar, tratar e apresentar informações climáticas atuais, horárias e diárias de qualquer cidade do mundo, seguindo o fluxo de planejamento:
+
+`Problemática → Usuário → Requisitos → API → Dados → Arquitetura → Componentes → Interface`
+
+## 🛠️ Tecnologias Utilizadas
+
+- **React 19** (componentização, gerenciamento de estado com `useState` e efeitos com `useEffect`)
+- **Vite** (ambiente de desenvolvimento e empacotamento)
+- **JavaScript (ES6+)** (Fetch API, `Promise.all`, manipulação de arrays e `localStorage`)
+- **CSS3** (Flexbox, CSS Grid e Media Queries com abordagem *mobile-first*)
+
+## 🔌 API Utilizada
+
+- **OpenWeatherMap API** ([openweathermap.org](https://openweathermap.org/))
+  - `/data/2.5/weather`: retorna condições climáticas atuais, sensação térmica, umidade, pressão atmosférica e velocidade do vento.
+  - `/data/2.5/forecast`: retorna a previsão detalhada em intervalos de 3 horas para os próximos 5 dias.
+
+## ✨ Principais Funcionalidades
+
+- **Tela inicial (Lobby):** recebe o usuário com atalhos de cidades para consulta imediata e visão geral dos recursos do painel.
+- **Busca por cidade:** consulta dinâmica de qualquer localidade com indicador de carregamento e tratamento de erros (cidade não encontrada, chave inválida ou falha de rede).
+- **Cidades favoritas:** permite salvar e remover cidades no navegador (`localStorage`) para alternar rapidamente entre locais de interesse.
+- **Alternância de unidade (°C / °F):** conversão instantânea das temperaturas na interface sem realizar novas requisições à API.
+- **Previsão horária e para 5 dias:** tratamento dos blocos de 3 horas da API para exibir as próximas horas e calcular temperaturas mínimas e máximas diárias.
+- **Interface responsiva:** layout adaptado para smartphones, tablets e desktops.
+
+## 🚀 Como Executar o Projeto
+
+1. Clone o repositório:
+   ```bash
+   git clone [https://github.com/zRyann7/clima-lissi.git](https://github.com/zRyann7/clima-lissi.git)
+   cd lissi
