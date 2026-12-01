@@ -3,25 +3,26 @@ import { buscarClimaCompleto } from './services/weatherService';
 import './App.css';
 
 export default function App() {
-  const [cidadeInput, setCidadeInput] = useState('Fortaleza');
+  const [cidadeInput, setCidadeInput] = useState('');
   const [dados, setDados] = useState(null);
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState('');
 
   async function carregarClima(cidade) {
-    if (!cidade.trim()) return;
-    setCarregando(true);
-    setErro('');
+  if (!cidade.trim()) return;
+  setCarregando(true);
+  setErro('');
 
-    try {
-      const resultado = await buscarClimaCompleto(cidade.trim());
-      setDados(resultado);
-    } catch (err) {
-      setErro(err.message);
-    } finally {
-      setCarregando(false);
-    }
+  try {
+    const resultado = await buscarClimaCompleto(cidade.trim());
+    setDados(resultado);
+    setCidadeInput(''); // deixa o campo livre para a próxima busca
+  } catch (err) {
+    setErro(err.message);
+  } finally {
+    setCarregando(false);
   }
+}
 
   useEffect(() => {
     carregarClima('Fortaleza');
