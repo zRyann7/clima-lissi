@@ -18,12 +18,12 @@ export default function App() {
   const [erro, setErro] = useState('');
   const [unidade, setUnidade] = useState('C');
   const [favoritos, setFavoritos] = useState(() => {
-    const salvos = localStorage.getItem('clima_lissi_favoritos');
+    const salvos = localStorage.getItem('clima_emily_favoritos');
     return salvos ? JSON.parse(salvos) : FAVORITOS_INICIAIS;
   });
 
   useEffect(() => {
-    localStorage.setItem('clima_lissi_favoritos', JSON.stringify(favoritos));
+    localStorage.setItem('clima_Emily_favoritos', JSON.stringify(favoritos));
   }, [favoritos]);
 
   async function carregarClima(cidade) {

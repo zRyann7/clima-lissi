@@ -1,10 +1,10 @@
-# Clima Lissi — Painel Interativo de Previsão do Tempo
+# Clima Emily — Painel Interativo de Previsão do Tempo
 
 Aplicação web responsiva desenvolvida em React + Vite que consome dados meteorológicos em tempo real e previsões estendidas a partir de uma API pública.
 
 ## 🌐 Aplicação Publicada
 
-- **Acesse online:** [clima-lissi.vercel.app](https://clima-lissi.vercel.app)
+- **Acesse online:** [link.](https://clima-emily.vercel.app/)
 
 ## 💡 Problemática
 
@@ -42,5 +42,5 @@ Desenvolver um painel interativo capaz de consultar, tratar e apresentar informa
 
 1. Clone o repositório:
    ```bash
-   git clone [https://github.com/zRyann7/clima-lissi.git](https://github.com/zRyann7/clima-lissi.git)
-   cd lissi
+   git clone [https://github.com/EmillyTheury/clima-do-tempo.git](https://github.com/EmillyTheury/clima-do-tempo.git)
+   cd Emily
